@@ -12,16 +12,14 @@ On `Loaded(container)`:
 
 * Find container destination (port or B)
 * Calculate travel time in ticks
-* Reset travel time
 * Stack transition to `Unloading`
-* Stack tick counts of transitions to `Traveling`
+* Stack travel time of transitions to `Traveling`
 * Send `Tick` to self 
 
 ## In `Traveling` state
 
 On `Tick`:
 
-* Increase travel time by 1
 * Unstack state, until state finally becomes `Unloading` or `Loading`
 
 ## In `Unloading` state:
@@ -32,5 +30,5 @@ On `Tick`:
 * Add travel time to `container`
 * Send `Unload(container)` to `port`
 * Stack transition to `Loading`
-* Stack tick counts of transitions to `Traveling`
+* Stack travel time of transitions to `Traveling`
 * Send `Tick` to self 
