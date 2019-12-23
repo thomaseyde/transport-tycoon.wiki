@@ -4,29 +4,41 @@ Welcome to the transport-tycoon wiki!
 
 ## Truck
 
-Truck moves between factory and port, or factory and warehouse B.
+Truck travels between factory and port, or factory and warehouse B.
 
-The moving time between factory and port is 1 hour, or one tick. During that tick, truck has to:
+The travel time between factory and port is 1 hour, or one tick. During that tick, truck has to:
 
-In `Loading` state:
+### In `Loading` state
+
+On `Tick`:
 
 * Send `Load` to `factory`
-* Receive `Loaded(container)` from `factory`
-* Send same `tick` to self 
-* Transit to `Delivering`
 
-In `Delivering` state:
+On `Loaded(container)`:
 
-* Wait for the tick, then
+* Find container destination (port or B)
+* Calculate travel time in ticks
+* Stack transition to `Unloading`
+* Stack tick counts of transitions to `Traveling`
+* Send `Tick` to self 
+
+### In `Traveling` state
+
+On `Tick`:
+
+* Increase travel time by 1
+* Unstack state, until state finally becomes `Unloading` or `Loading`
+
+### In `Unloading` state:
+
+On `Tick`:
+
 * Move to `port`
-* Send same `tick` to self 
-* Transit to `Unloading`
-
-In `Unloading` state:
-
-* Wait for the tick, then
-* Add travel time of `1` to `container`
+* Add travel time to `container`
 * Send `Unload(container)` to `port`
+* Stack transition to `Loading`
+* Stack tick counts of transitions to `Traveling`
+* Send `Tick` to self 
 
 Moving time from port to factory is the same tick, and truck has to:
 
