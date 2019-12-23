@@ -2,6 +2,8 @@ Welcome to the transport-tycoon wiki!
 
 # Design 
 
+[Truck]
+
 ## Truck
 
 Truck travels between factory and port, or factory and warehouse B.
