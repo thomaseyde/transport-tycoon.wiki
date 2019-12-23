@@ -5,14 +5,8 @@ Welcome to the transport-tycoon wiki!
 * [Truck](truck)
 * [Ship](ship)
 * [Factory](factory)
+* [Port](port)
 
-## Port
-
-	On Unload:
-	- Stock container
-	
-	On Load:
-	- Send 1 container to Sender (ship)
 	
 ## Warehouse
 
