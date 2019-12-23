@@ -6,10 +6,4 @@ Welcome to the transport-tycoon wiki!
 * [Ship](ship)
 * [Factory](factory)
 * [Port](port)
-
-	
-## Warehouse
-
-	On Unload:
-	- Stock container
-	- No
+* [Warehouse](warehouse)
