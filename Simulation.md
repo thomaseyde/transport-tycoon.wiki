@@ -5,4 +5,9 @@ Scenarios to simulate are:
 
 | Destinations | Delivery time |
 |--------------|--------------:|
-| AB           | ?             |
+| A            | 5             |
+| AB           | 5             |
+| BB           | 5             |
+| ABB          | 7             |
+| AABABBAB     | ?             |
+| ABBBABAAABBB | ?             |
