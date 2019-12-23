@@ -1,5 +1,3 @@
-# Truck
-
 Truck travels between factory and port, or factory and warehouse B.
 
 The travel time between factory and port is 1 hour, or one tick. During that tick, truck has to:
