@@ -7,3 +7,4 @@ Welcome to the transport-tycoon wiki!
 * [Factory](factory)
 * [Port](port)
 * [Warehouse](warehouse)
+* [Simulation](simulation)
