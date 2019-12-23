@@ -2,7 +2,7 @@ Welcome to the transport-tycoon wiki!
 
 # Design 
 
-[Truck](/truck)
+[Truck](truck)
 
 
 ## Ship
