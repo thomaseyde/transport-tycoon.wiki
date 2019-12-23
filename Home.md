@@ -2,9 +2,9 @@ Welcome to the transport-tycoon wiki!
 
 # Design 
 
-[Truck](truck)
-[Ship](ship)
-[Factory](factory)
+* [Truck](truck)
+* [Ship](ship)
+* [Factory](factory)
 
 ## Port
 
