@@ -2,8 +2,7 @@ Ship always travel between port and warehouse A. Travel time is 4.
 
 ## In `Loading` state
 
-On `Transition`:
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Send `Load` to `port`
 
@@ -17,16 +16,14 @@ On `Loaded(container)`:
 
 ## In `Traveling` state
 
-On `Transition`:
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Unstack state, until state finally becomes `Unloading` or `Loading`
 
 
 ## In `Unloading` state:
 
-On `Transition`:
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Move to `A`
 * Add travel time to `container`
