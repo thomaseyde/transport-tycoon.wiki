@@ -4,7 +4,7 @@ The travel time between factory and port is 1 hour, or one tick. During that tic
 
 ## In `Loading` state
 
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Send `Load` to `factory`
 
@@ -14,21 +14,21 @@ On `Loaded(container)`:
 * Calculate travel time in ticks
 * Stack transition to `Unloading`
 * Stack travel time of transitions to `Traveling`
-* Send `Tick` to self 
+* Send `Transition` to self 
 
 ## In `Traveling` state
 
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Unstack state, until state finally becomes `Unloading` or `Loading`
 
 ## In `Unloading` state:
 
-On `Tick`:
+On `Transition`, `Tick`:
 
 * Move to `port`
 * Add travel time to `container`
 * Send `Unload(container)` to `port`
 * Stack transition to `Loading`
 * Stack travel time of transitions to `Traveling`
-* Send `Tick` to self 
+* Send `Transition` to self 
