@@ -8,3 +8,7 @@ Welcome to the transport-tycoon wiki!
 * [Port](port)
 * [Warehouse](warehouse)
 * [Simulation](simulation)
+
+# Previous attempts
+
+* [Incorrect design](incorrect design)
