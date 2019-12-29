@@ -11,4 +11,4 @@ Welcome to the transport-tycoon wiki!
 
 # Previous attempts
 
-* [Incorrect design](IncorrectDesign)
+* [Incorrect design](Incorrect%20Design)
