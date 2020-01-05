@@ -1,6 +1,53 @@
 Truck travels between factory and port, or factory and warehouse B.
+Travel time between factory and port is 1 hour, between factory and warehouse B is 5 hours.
 
-The travel time between factory and port is 1 hour, or one tick. During that tick, truck has to:
+- Truck move in turns. 
+- Each turn takes 1 hour. 
+- Truck can move one position per turn.
+- Loading and unloading take no turns.
+- A position can be factory, port, warehouse, road or sea.
+- Truck capacity is 1 container.
+
+Positions between factory and warehouse A:
+
+    F=P~.~.~.~.~A
+
+Positions between factory and warehouse A:
+
+    F=.=.=.=.=B
+
+Where:
+
+`F` = `Factory`, `P` = `Port`, `A` = `Warehouse A`, `B` = `Warehouse B`, 
+
+`=` = `Road`, `~` = `Sea`, `.` = position on road or sea
+
+`T` = `Truck`, `S` = `Ship`
+
+Starting positions:
+
+    T1
+    |
+    F-P
+    F-R-R-R-R-B
+    |
+    T2
+
+After one turn:
+
+      T1
+      |
+    F-P
+    F-R-R-R-R-B
+      |
+      T2
+
+
+
+
+
+
+
 
 ## In `Loading` state
 
