@@ -1,3 +1,90 @@
+# The never ending story part 3
+
+The design so far doesn't click. Too many edge cases and things that can go wrong. 
+
+Also too many things. Why should this be designed as a turned based game?
+
+Then again, I need the concept of a turn, or rather, the passage of time.
+
+Truck, for instance, can during one time unit:
+
+- Load and move, when at factory
+- Unload and move, when at port or warehouse
+
+Ship can:
+
+- Load and move, when at port
+- Unload and move, when at warehouse
+
+Move takes 1 or more units of time.
+
+In order to control this, the simulation can:
+
+- send unload
+- send load
+- send move
+- repeat until all containers have arrived
+
+## Release 1
+
+Participants:
+
+- Simulation
+- Trucks
+- Port
+- Factory
+
+### Setup:
+
+Simulation:
+
+- Stock containers, `AB`, at factory
+- Place trucks at factory
+
+### Simulation
+
+Repeat until all containers have arrived:
+
+- Send unload to all
+- Send load to all
+- Send move to all
+- Listen for moved from all, repeat
+
+Always:
+
+- Listen for container arrived
+
+### Truck
+
+At factory, unloaded:
+
+- On load: Send load container to factory
+- On container loaded -> loaded
+- On other: stash
+
+At factory, loaded:
+
+- On move: Move to port, or wait 4 then move to warehouse
+
+At port:
+
+- On unload: Send unload container to port
+- On move: Move to factory
+
+At warehouse:
+
+- On unload: Send unload container to warehouse
+- On move: wait 4 then move to factory
+
+
+### Ship
+
+### Factory
+
+### Port
+
+# Part 2
+
 Truck travels between factory and port, or factory and warehouse B.
 Travel time between factory and port is 1 hour, between factory and warehouse B is 5 hours.
 
