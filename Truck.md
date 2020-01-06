@@ -39,7 +39,7 @@ When at factory, transit to `Loading`.
 
 - Receive `EndTurn`. Update internal clock.
 - Receive `UnloadContainer`. Store container. Update container time.
-*For now: Send `ContainerReceived`*
+*For now: Send `ContainerDelivered`*
 
 # The never ending story part 3
 
