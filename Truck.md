@@ -1,3 +1,46 @@
+# Part 4
+
+Simulation should control it all by sending `StartTurn` and `EndTurn`. 
+
+Participants reponds with `TurnEnded`.
+
+Warehouses responds with `ContainerDelivered`.
+
+## Factory
+
+Does not take active part in turns.
+
+Receives `PackContainer`. Stores all containers for loading.
+
+Receives `LoadContainer`. Responds with `ContainerLoaded`. Remove container from internal store.
+
+## Truck
+
+When `Loading` (at factory):
+
+- Receives `StartTurn`. Send `LoadContainer` to `factory`.
+- Receive `ContainerLoaded`. Transit to `Delivering`.
+
+When `Delivering`:
+
+- Receive `EndTurn`. Move towards destination. 
+When at destination, send `UnloadContainer`. Transit to `Delivered`.
+
+When `Delivered` (at port or warehouse):
+
+- Receive `StartTurn`. Transit to `Returning`.
+
+When `Returning`:
+
+- Receive `EndTurn`. Move towards factory. 
+When at factory, transit to `Loading`.
+
+## Port
+
+- Receive `EndTurn`. Update internal clock.
+- Receive `UnloadContainer`. Store container. Update container time.
+*For now: Send `ContainerReceived`*
+
 # The never ending story part 3
 
 The design so far doesn't click. Too many edge cases and things that can go wrong. 
