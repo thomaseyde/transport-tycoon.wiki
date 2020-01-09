@@ -1,3 +1,22 @@
+# Part 5
+
+Still too complex.
+
+Ditch the mediator. Use direct references. Doesn't guarantee message ordering, anyway.
+
+Don't wrap the actors, yet.
+
+Let ship (and truck) keep track of time in one wait state.
+
+Ship has three states, then: Origin, Waiting, Destination.
+
+Simulation, or tests, has to drive the actors forward. Each actor must notify when it's finished.
+
+But now, why actors? Are there any benefits at all? 
+
+If they must be synchronized, why not just create a loop which calls each participant in turn,
+and finish when all containers are delivered?
+
 # Part 4
 
 Simulation should control it all by sending `StartTurn` and `EndTurn`. 
