@@ -1,3 +1,11 @@
+# Part 6
+
+Decided to drop actors, as it became too complicated to coordinate all of them. Things have to happen in a certain order, anyway. And actors want to work in parallel.
+
+Tried the Option type, but that also turned out complicated. Turns out there are states in here, which requires different data. But when in a given state, all relevant data should be available.
+
+Messed up the time concepts. When Moment and Duration where introduced, the last bugs simply revealed themselves.
+
 # Part 5
 
 Still too complex.
